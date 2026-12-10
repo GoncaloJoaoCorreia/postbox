@@ -29,10 +29,10 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    override fun onNewIntent(intent: Intent?) {
+    override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        intent?.getStringExtra(EXTRA_PARCEL_ID)?.let { pendingParcelId = it }
+        intent.getStringExtra(EXTRA_PARCEL_ID)?.let { pendingParcelId = it }
     }
 
     override fun onResume() {
