@@ -9,11 +9,11 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
-import com.postbox.shared.R
 import com.postbox.shared.storage.PlatformContext
 import com.postbox.shared.sync.ParcelStatusChange
 
 private const val CHANNEL_ID = "parcel_status_updates"
+private const val CHANNEL_NAME = "Parcel status updates"
 
 actual fun createStatusChangeNotifier(context: PlatformContext): StatusChangeNotifier =
     object : StatusChangeNotifier {
@@ -27,7 +27,7 @@ actual fun createStatusChangeNotifier(context: PlatformContext): StatusChangeNot
             manager.createNotificationChannel(
                 NotificationChannel(
                     CHANNEL_ID,
-                    context.getString(R.string.notification_channel_parcel_updates),
+                    CHANNEL_NAME,
                     NotificationManager.IMPORTANCE_DEFAULT
                 )
             )
@@ -45,7 +45,7 @@ actual fun createStatusChangeNotifier(context: PlatformContext): StatusChangeNot
                 val statusText = change.newStatus.name.replace('_', ' ')
                 val notification = Notification.Builder(context, CHANNEL_ID)
                     .setSmallIcon(android.R.drawable.stat_notify_more)
-                    .setContentTitle(context.getString(R.string.notification_status_changed, change.parcel.displayName, statusText))
+                    .setContentTitle("${change.parcel.displayName} is now $statusText")
                     .setContentIntent(pendingIntent)
                     .setAutoCancel(true)
                     .build()
