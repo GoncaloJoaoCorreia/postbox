@@ -26,11 +26,27 @@ fun Application.module() {
 }
 
 fun main() {
-    val transport = System.getenv("MCP_TRANSPORT") ?: "stdio"
-    if (transport == "http") {
-        val port = System.getenv("MCP_PORT")?.toIntOrNull() ?: 8081
-        embeddedServer(Netty, host = "0.0.0.0", port = port) {
-            module()
-        }.start(wait = true)
+    val config = McpConfig()
+    val restClient = PostboxRestClient(config)
+    val protocolHandler = McpProtocolHandler(restClient)
+    when (config.mcpTransport) {
+        "http" -> {
+            embeddedServer(Netty, host = "0.0.0.0", port = config.mcpPort) {
+                module()
+            }.start(wait = true)
+        }
+        else -> {
+            val token = config.postboxUserToken
+                ?: run {
+                    System.err.println("POSTBOX_USER_TOKEN is required for stdio transport")
+                    kotlin.system.exitProcess(1)
+                }
+            StdioTransport(
+                handler = protocolHandler,
+                token = token,
+                input = System.`in`.bufferedReader(),
+                output = System.out,
+            ).run()
+        }
     }
 }
