@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 
 include("backend")
+include("mcp-server")
