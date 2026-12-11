@@ -3,6 +3,7 @@ package com.postbox
 import com.postbox.api.ApiException
 import com.postbox.api.adminRoutes
 import com.postbox.api.authRoutes
+import com.postbox.api.mcpHealthRoute
 import com.postbox.api.meRoutes
 import com.postbox.api.parcelRoutes
 import com.postbox.api.respondError
@@ -98,6 +99,7 @@ fun Application.module(config: AppConfig, db: Database) {
             authenticate(AuthJwt) {
                 meRoutes(users, hasher)
                 adminRoutes(users, hasher)
+                mcpHealthRoute(config.mcpBaseUrl)
                 parcelRoutes(parcels, detectionService, refreshService)
             }
         }

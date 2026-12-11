@@ -86,6 +86,7 @@ export function createApiClient({ baseUrl, getToken, onUnauthorized }: ApiClient
     detectCarrier: (body: DetectRequest) =>
       request<DetectResponse>("POST", "/api/v1/parcels/detect", body),
     refreshParcel: (id: string) => request<Parcel>("POST", `/api/v1/parcels/${id}/refresh`),
+    getMcpHealth: () => request<{ status: string }>("GET", "/api/v1/mcp/health"),
   };
 }
 
