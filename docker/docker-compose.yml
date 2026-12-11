@@ -10,8 +10,25 @@ services:
       - POSTBOX_ENV=production
       - DATA_DIR=/data
       - SQLITE_PATH=/data/postbox.db
+      - MCP_BASE_URL=http://postbox-mcp:8081
     volumes:
       - postbox-data:/data
+    restart: unless-stopped
+
+  postbox-mcp:
+    image: ghcr.io/goncalojoaocorreia/postbox:latest
+    container_name: postbox-mcp
+    command: ["java", "-jar", "/app/postbox-mcp.jar"]
+    ports:
+      - "8081:8081"
+    environment:
+      - JWT_SECRET=${JWT_SECRET:?set JWT_SECRET in a .env file next to this compose file}
+      - MCP_TRANSPORT=http
+      - MCP_PORT=8081
+      - POSTBOX_BASE_URL=http://postbox:8080
+    depends_on:
+      postbox:
+        condition: service_healthy
     restart: unless-stopped
 
 volumes:

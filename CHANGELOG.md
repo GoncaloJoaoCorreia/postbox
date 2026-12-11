@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- MCP server in compose: one image ships both jars, `postbox-mcp` service on 8081 with HTTP transport and OAuth
+
 ## [0.1.0] - 2026-11-27
 
 ### Added
