@@ -30,6 +30,8 @@ class McpProtocolHandler(
             JsonRpcResponse(id = request.id, result = result)
         } catch (e: ToolCallException) {
             JsonRpcResponse(id = request.id, result = toolErrorResult(e.message ?: "Tool error"))
+        } catch (e: InvalidParamsException) {
+            JsonRpcResponse(id = request.id, error = JsonRpcError(INVALID_PARAMS, e.message ?: "Invalid params"))
         } catch (_: Exception) {
             JsonRpcResponse(id = request.id, error = JsonRpcError(INTERNAL_ERROR, "Internal error"))
         }

@@ -28,7 +28,9 @@ fun Application.module() {
 }
 
 fun Application.mcpModule(config: McpConfig, handler: McpProtocolHandler) {
-    val algorithm = Algorithm.HMAC256(config.jwtSecret.ifEmpty { "dev-secret" })
+    install(ContentNegotiation) {
+        json()
+    }
     val restClient = PostboxRestClient(config)
     val oauth = OAuthService(config.jwtSecret.ifEmpty { "dev-secret" }, restClient)
     val baseUrl = "http://localhost:${config.mcpPort}"
