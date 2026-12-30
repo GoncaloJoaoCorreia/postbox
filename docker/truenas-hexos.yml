@@ -1,0 +1,38 @@
+services:
+  postbox:
+    image: ghcr.io/goncalojoaocorreia/postbox:latest
+    container_name: postbox
+    ports:
+      - "8080:8080"
+    environment:
+      - JWT_SECRET=${JWT_SECRET:?set JWT_SECRET in the TrueNAS custom app env}
+      - PORT=8080
+      - POSTBOX_ENV=production
+      - DATA_DIR=/data
+      - SQLITE_PATH=/data/postbox.db
+      - MCP_BASE_URL=http://postbox-mcp:8081
+    volumes:
+      - /mnt/user/appdata/postbox/data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+  postbox-mcp:
+    image: ghcr.io/goncalojoaocorreia/postbox:latest
+    container_name: postbox-mcp
+    command: ["java", "-jar", "/app/postbox-mcp.jar"]
+    ports:
+      - "8081:8081"
+    environment:
+      - JWT_SECRET=${JWT_SECRET:?set JWT_SECRET in the TrueNAS custom app env}
+      - MCP_TRANSPORT=http
+      - MCP_PORT=8081
+      - POSTBOX_BASE_URL=http://postbox:8080
+    depends_on:
+      postbox:
+        condition: service_healthy
+    restart: unless-stopped
