@@ -8,9 +8,6 @@ import io.ktor.client.statement.bodyAsText
 import io.ktor.http.ContentType
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
-import io.ktor.serialization.kotlinx.json.json
-import io.ktor.server.application.install
-import io.ktor.server.plugins.contentnegotiation.ContentNegotiation
 import io.ktor.server.testing.testApplication
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
@@ -34,9 +31,6 @@ class HttpTransportTest {
     @Test
     fun mcpEndpointRejectsMissingToken() = testApplication {
         application {
-            install(ContentNegotiation) {
-                json(Json { ignoreUnknownKeys = true })
-            }
             val config = McpConfig(jwtSecret = "test-secret")
             mcpModule(config, McpProtocolHandler(PostboxRestClient(config)))
         }
@@ -52,9 +46,6 @@ class HttpTransportTest {
     fun mcpEndpointAcceptsValidToken() = testApplication {
         val secret = "test-secret"
         application {
-            install(ContentNegotiation) {
-                json(Json { ignoreUnknownKeys = true })
-            }
             val config = McpConfig(jwtSecret = secret, postboxBaseUrl = "http://test.local")
             mcpModule(config, McpProtocolHandler(PostboxRestClient(config)))
         }
