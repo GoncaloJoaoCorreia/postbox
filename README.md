@@ -23,6 +23,7 @@
 - [Admin runbook](#admin-runbook)
 - [Carrier support](#carrier-support)
 - [API](#api)
+- [MCP server](#mcp-server)
 - [Development](#development)
 - [License](#license)
 
@@ -229,6 +230,15 @@ Every error response uses one envelope: `{"error": {"code": "...", "message": ".
 - `POST /api/v1/parcels/{id}/refresh` → `200` the refreshed parcel, forcing a refresh regardless of TTL: new events inserted (deduplicated by the idempotency index), status recalculated, `lastCheckedAt` updated, `lastCheckError` cleared; on carrier outage the cached parcel comes back with `lastCheckError` set
 
 </details>
+
+<hr>
+
+## MCP server
+
+An MCP (Model Context Protocol) server ships alongside the REST API — six parcel
+tools (`list_parcels`, `add_parcel`, `detect_carrier`, `get_parcel`,
+`get_parcel_events`, `refresh_parcel`) over stdio or streamable HTTP, with
+per-user OAuth. See [docs/mcp-server.md](docs/mcp-server.md) for setup.
 
 <hr>
 
