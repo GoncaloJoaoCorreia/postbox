@@ -29,14 +29,12 @@ fun Application.module() {
 
 fun Application.mcpModule(config: McpConfig, handler: McpProtocolHandler) {
     val algorithm = Algorithm.HMAC256(config.jwtSecret.ifEmpty { "dev-secret" })
-    val verifier = JWT.require(algorithm).build()
+    val restClient = PostboxRestClient(config)
+    val oauth = OAuthService(config.jwtSecret.ifEmpty { "dev-secret" }, restClient)
+    val baseUrl = "http://localhost:${config.mcpPort}"
+    oauthRoutes(oauth, baseUrl)
     mcpHttpRoutes(handler) { token ->
-        try {
-            verifier.verify(token)
-            true
-        } catch (_: Exception) {
-            false
-        }
+        oauth.verifyAccessToken(token) != null
     }
 }
 
