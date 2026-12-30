@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { TopNav } from "../../app/TopNav";
 import { UserMenu } from "../../app/UserMenu";
 import { CreateUserPanel } from "./CreateUserPanel";
+import { McpHealthPill } from "./McpHealthPill";
 import { PasswordReveal } from "./PasswordReveal";
 import { UserRow } from "./UserRow";
 import { useUsers } from "./useUsers";
@@ -46,9 +47,12 @@ export function AdminScreen() {
                 <h1>Users</h1>
                 <p className="subtitle">Accounts on this instance.</p>
               </div>
-              <button type="button" className="btn-primary" onClick={() => setAdding(true)}>
-                + Add user
-              </button>
+              <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                <McpHealthPill />
+                <button type="button" className="btn-primary" onClick={() => setAdding(true)}>
+                  + Add user
+                </button>
+              </div>
             </div>
             {revealed && (
               <PasswordReveal

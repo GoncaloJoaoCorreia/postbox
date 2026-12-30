@@ -44,6 +44,7 @@ data class AppConfig(
     val dhlApiKey: String? = null,
     val dpdFirebaseApiKey: String? = null,
     val dpdFirebaseAndroidCert: String? = null,
+    val mcpBaseUrl: String? = null,
     val refresh: RefreshSettings = RefreshSettings(
         staleAfter = 30.minutes,
         maxConcurrentProbes = 4,
@@ -83,6 +84,7 @@ object ConfigLoader {
             dhlApiKey = if (config.hasPath("postbox.dhl.apiKey")) config.getString("postbox.dhl.apiKey") else null,
             dpdFirebaseApiKey = if (config.hasPath("postbox.dpd.firebaseApiKey")) config.getString("postbox.dpd.firebaseApiKey") else null,
             dpdFirebaseAndroidCert = if (config.hasPath("postbox.dpd.firebaseAndroidCert")) config.getString("postbox.dpd.firebaseAndroidCert") else null,
+            mcpBaseUrl = if (config.hasPath("postbox.mcp.baseUrl")) config.getString("postbox.mcp.baseUrl") else null,
             // Driven by the CarrierId enum, not by config keys, so a typo'd carrier
             // key can never create a phantom carrier.
             carriers = CarrierId.entries
