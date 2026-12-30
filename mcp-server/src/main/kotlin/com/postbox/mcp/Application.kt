@@ -1,5 +1,7 @@
 package com.postbox.mcp
 
+import com.auth0.jwt.JWT
+import com.auth0.jwt.algorithms.Algorithm
 import io.ktor.serialization.kotlinx.json.json
 import io.ktor.server.application.Application
 import io.ktor.server.application.install
@@ -25,6 +27,19 @@ fun Application.module() {
     }
 }
 
+fun Application.mcpModule(config: McpConfig, handler: McpProtocolHandler) {
+    val algorithm = Algorithm.HMAC256(config.jwtSecret.ifEmpty { "dev-secret" })
+    val verifier = JWT.require(algorithm).build()
+    mcpHttpRoutes(handler) { token ->
+        try {
+            verifier.verify(token)
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+}
+
 fun main() {
     val config = McpConfig()
     val restClient = PostboxRestClient(config)
@@ -32,7 +47,7 @@ fun main() {
     when (config.mcpTransport) {
         "http" -> {
             embeddedServer(Netty, host = "0.0.0.0", port = config.mcpPort) {
-                module()
+                mcpModule(config, protocolHandler)
             }.start(wait = true)
         }
         else -> {
