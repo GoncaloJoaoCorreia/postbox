@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-30
+
 ### Added
 
 - MCP server: new `:mcp-server` module with six parcel tools over stdio and streamable HTTP, per-user OAuth 2.0, Docker compose service on 8081
